@@ -5,7 +5,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>JB-STAV | Stavební práce a chytrá domácnost — Liberecký kraj</title>
   <meta name="description" content="Kompletní stavební práce a smart home v Libereckém kraji. Rekonstrukce, fasády, podlahy, sádrokartony, elektroinstalace, kamerové systémy, optické sítě. Od roku 2016." />
+  <meta name="theme-color" content="#0a0a0a" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230a0a0a'/%3E%3Ctext x='50' y='64' font-family='Arial,sans-serif' font-weight='700' font-size='40' fill='%23B8A06A' text-anchor='middle'%3EJB%3C/text%3E%3C/svg%3E" />
+
+  <!-- Open Graph (sdílení na sociálních sítích) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="cs_CZ" />
+  <meta property="og:title" content="JB-STAV | Stavební práce a chytrá domácnost — Liberecký kraj" />
+  <meta property="og:description" content="Kompletní stavební práce a smart home v Libereckém kraji. Rekonstrukce, fasády, podlahy, sádrokartony, elektroinstalace, kamerové systémy, optické sítě. Od roku 2016." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="JB-STAV | Stavební práce a chytrá domácnost — Liberecký kraj" />
+  <meta name="twitter:description" content="Kompletní stavební práce a smart home v Libereckém kraji. Od roku 2016." />
+  <!-- Až bude známá doména, doplňte og:url, og:image, twitter:image a "url"/"image" do JSON-LD níže -->
+
   <link rel="stylesheet" href="styles.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "GeneralContractor",
+    "name": "JB-STAV",
+    "telephone": "+420778040818",
+    "email": "honza@jb-software.cz",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Švermova 268/76",
+      "addressLocality": "Liberec",
+      "postalCode": "460 10",
+      "addressCountry": "CZ"
+    },
+    "areaServed": "Liberecký kraj",
+    "description": "Kompletní stavební práce a chytrá domácnost v Libereckém kraji. Rekonstrukce, fasády, podlahy, sádrokartony, elektroinstalace, kamerové systémy, optické sítě.",
+    "foundingDate": "2016"
+  }
+  </script>
 </head>
 <body>
 
@@ -64,12 +97,12 @@
 
         <div class="hero-stats">
           <div>
-            <div class="stat-number">9+</div>
+            <div class="stat-number" data-count-to="9" data-suffix="+">0</div>
             <div class="stat-label">let na trhu</div>
           </div>
           <div class="stat-divider"></div>
           <div>
-            <div class="stat-number">30+</div>
+            <div class="stat-number" data-count-to="30" data-suffix="+">0</div>
             <div class="stat-label">let praxe v týmu</div>
           </div>
           <div class="stat-divider"></div>
@@ -149,6 +182,16 @@
         <p class="references-note">
           * Fotografie projektů budou doplněny. Máte zájem o konkrétní referenci? Kontaktujte nás.
         </p>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section id="postup" class="section section-gray">
+      <div class="container">
+        <div class="kicker"><span class="kicker-line"></span><span class="kicker-text">Jak to probíhá</span></div>
+        <h2 class="section-title section-title-lg">Od poptávky po předání ve 4 krocích</h2>
+
+        <div class="grid grid-process" id="process-steps"></div>
       </div>
     </section>
 

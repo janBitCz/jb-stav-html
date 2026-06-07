@@ -373,11 +373,13 @@ button {
 .grid-services-3 { grid-template-columns: 1fr; }
 .grid-2col { grid-template-columns: 1fr; gap: 2rem; }
 .grid-references { grid-template-columns: 1fr; gap: 1.25rem; }
+.grid-process { grid-template-columns: 1fr; }
 
 @media (min-width: 640px) {
   .grid-services { grid-template-columns: repeat(2, 1fr); }
   .grid-services-3 { grid-template-columns: repeat(2, 1fr); }
   .grid-references { grid-template-columns: repeat(2, 1fr); }
+  .grid-process { grid-template-columns: repeat(2, 1fr); }
 }
 @media (min-width: 768px) {
   .grid-2col { grid-template-columns: repeat(2, 1fr); }
@@ -386,6 +388,7 @@ button {
   .grid-services { grid-template-columns: repeat(3, 1fr); }
   .grid-services-3 { grid-template-columns: repeat(3, 1fr); }
   .grid-references { grid-template-columns: repeat(3, 1fr); }
+  .grid-process { grid-template-columns: repeat(4, 1fr); }
 }
 @media (min-width: 1280px) {
   .grid-services { grid-template-columns: repeat(4, 1fr); }
@@ -418,8 +421,10 @@ button {
   height: 2.5rem;
   margin-bottom: 1rem;
   color: var(--foreground);
+  transition: transform 0.35s ease;
 }
 .service-icon.accent-icon { color: var(--accent); }
+.service-card:hover .service-icon { transform: scale(1.12) rotate(-6deg); }
 .service-title {
   font-weight: 600;
   color: var(--foreground);
@@ -428,6 +433,36 @@ button {
   line-height: 1.4;
 }
 .service-desc {
+  color: var(--gray-500);
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+
+/* Process steps */
+.process-step {
+  padding: 1.5rem;
+  border: 1px solid var(--gray-200);
+  background: #fff;
+  transition: all 0.2s ease;
+}
+.process-step:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+.process-number {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 0.75rem;
+}
+.process-title {
+  font-weight: 600;
+  color: var(--foreground);
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+}
+.process-text {
   color: var(--gray-500);
   font-size: 0.875rem;
   line-height: 1.7;
@@ -448,6 +483,11 @@ button {
   border: 1px solid rgba(184,160,106,0.4);
   background: #fff;
   color: var(--accent);
+  transition: transform 0.35s ease, border-color 0.35s ease;
+}
+.point:hover .point-icon {
+  transform: scale(1.12) rotate(-6deg);
+  border-color: var(--accent);
 }
 .point-title {
   font-weight: 600;

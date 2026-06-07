@@ -15,6 +15,7 @@ const icons = {
   Shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>',
   Users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
   MapPin: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+  Cloud: '<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>',
 };
 
 function svg(iconKey, size = 22) {
@@ -41,6 +42,7 @@ const techServices = [
 
 const whyUsPoints = [
   { icon: "Users", title: "30+ let praxe v týmu", description: "Naši odborníci mají dohromady desítky let zkušeností v každém oboru — od elektrikáře po smart home technika." },
+  { icon: "Cloud", title: "Digitální stavba — průběh online", description: "Celý postup prací průběžně dokumentujeme a ukládáme do cloudu. Máte k dokumentaci přístup a kdykoli si můžete zkontrolovat, jak zakázka postupuje." },
   { icon: "Shield", title: "Zodpovídáme za svoji práci", description: "Stojíme za každou zakázkou i po předání. Žádné vymlouvání — pokud něco nesedí, přijdeme a vyřešíme to." },
   { icon: "Cpu", title: "Stavba + technologie", description: "Jako jedni z mála v regionu zvládneme rekonstrukci i smart home pod jednou střechou — bez koordinace více firem." },
   { icon: "MapPin", title: "Lokální firma z Liberce", description: "Jsme odtud, znáte nás. Rychlá reakce na poptávku a operativa v celém Libereckém kraji a Severních Čechách." },
@@ -53,6 +55,13 @@ const references = [
   { title: "Kamerový systém rodinného domu", category: "Technologie", year: 2024, location: "Liberec", description: "Instalace 12 IP kamer s NVR záznamem a vzdáleným přístupem přes mobilní aplikaci. Kompletní bezpečnostní řešení.", tags: ["Kamery", "Bezpečnost", "IP systém"] },
   { title: "Optická páteřní síť", category: "Technologie", year: 2022, location: "Hrádek nad Nisou", description: "Montáž optické páteřní sítě a LAN infrastruktury v průmyslovém areálu. Datové rozvody po celém objektu.", tags: ["Optika", "LAN", "Datové rozvody"] },
   { title: "Lešení + fasáda bytového domu", category: "Stavba", year: 2022, location: "Frýdlant", description: "Dodávka a montáž stavebního lešení a kompletní renovace fasády bytového domu. Realizace v jednom týmu bez subdodavatelů.", tags: ["Lešení", "Fasáda", "Omítky"] },
+];
+
+const processSteps = [
+  { number: "01", title: "Poptávka", description: "Vyplníte formulář nebo nám zavoláte. Probereme váš záměr, rozsah prací a termín realizace." },
+  { number: "02", title: "Konzultace na místě", description: "Přijedeme se podívat osobně, zaměříme prostor a proberem všechny detaily — zdarma a bez závazků." },
+  { number: "03", title: "Nabídka a plán", description: "Do pár dní dostanete jasnou cenovou nabídku a harmonogram celé realizace." },
+  { number: "04", title: "Realizace a předání", description: "Postup prací průběžně dokumentujeme do cloudu, abyste vše měli pod kontrolou. Dílo předáme v domluveném termínu — a stojíme za ním i poté." },
 ];
 
 const categoryClass = {
@@ -103,10 +112,21 @@ function renderReferences(container) {
   `).join("");
 }
 
+function renderProcessSteps(container) {
+  container.innerHTML = processSteps.map(s => `
+    <div class="process-step">
+      <div class="process-number">${s.number}</div>
+      <h3 class="process-title">${s.title}</h3>
+      <p class="process-text">${s.description}</p>
+    </div>
+  `).join("");
+}
+
 renderServiceCards(document.getElementById("building-services"), buildingServices, false);
 renderServiceCards(document.getElementById("tech-services"), techServices, true);
 renderWhyUs(document.getElementById("why-us-points"));
 renderReferences(document.getElementById("references-grid"));
+renderProcessSteps(document.getElementById("process-steps"));
 document.getElementById("footer-year").textContent = new Date().getFullYear();
 
 // ---------- Scroll-reveal animations ----------
@@ -120,7 +140,7 @@ document.querySelectorAll(
   ".kicker, .section-title, .section-text, .references-intro, .contact-intro, .cta-strip, .contact-info, .contact-form"
 ).forEach(el => markReveal(el));
 
-document.querySelectorAll(".grid-services, .grid-services-3, .grid-2col, .grid-references").forEach(grid => {
+document.querySelectorAll(".grid-services, .grid-services-3, .grid-2col, .grid-references, .grid-process").forEach(grid => {
   Array.from(grid.children).forEach((card, i) => markReveal(card, i * 80));
 });
 
@@ -139,6 +159,31 @@ if ("IntersectionObserver" in window) {
 } else {
   revealEls.forEach(el => el.classList.add("is-visible"));
 }
+
+// ---------- Count-up animation for hero stats ----------
+
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function animateCount(el, target, suffix, duration = 1400) {
+  const start = performance.now();
+  function tick(now) {
+    const progress = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    el.textContent = Math.round(eased * target) + suffix;
+    if (progress < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+document.querySelectorAll("[data-count-to]").forEach(el => {
+  const target = parseInt(el.dataset.countTo, 10);
+  const suffix = el.dataset.suffix || "";
+  if (prefersReducedMotion) {
+    el.textContent = target + suffix;
+  } else {
+    setTimeout(() => animateCount(el, target, suffix), 700);
+  }
+});
 
 // ---------- Smooth scroll for all [data-target] buttons ----------
 

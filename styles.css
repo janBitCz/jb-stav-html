@@ -279,6 +279,39 @@ button {
   50% { transform: translate(-50%, -25%); }
 }
 
+/* Hero entrance animation */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-badge, .hero-title, .hero-text, .hero-buttons, .hero-stats {
+    opacity: 0;
+    animation: hero-fade-up 0.8s ease forwards;
+  }
+  .hero-badge  { animation-delay: 0.1s; }
+  .hero-title  { animation-delay: 0.22s; }
+  .hero-text   { animation-delay: 0.38s; }
+  .hero-buttons{ animation-delay: 0.54s; }
+  .hero-stats  { animation-delay: 0.7s; }
+}
+
+@keyframes hero-fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Scroll-reveal animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-badge, .hero-title, .hero-text, .hero-buttons, .hero-stats { opacity: 1; animation: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+
 @media (min-width: 640px) {
   .hero-buttons { flex-direction: row; }
 }

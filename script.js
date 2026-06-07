@@ -109,6 +109,37 @@ renderWhyUs(document.getElementById("why-us-points"));
 renderReferences(document.getElementById("references-grid"));
 document.getElementById("footer-year").textContent = new Date().getFullYear();
 
+// ---------- Scroll-reveal animations ----------
+
+function markReveal(el, delayMs = 0) {
+  el.classList.add("reveal");
+  if (delayMs) el.style.transitionDelay = `${delayMs}ms`;
+}
+
+document.querySelectorAll(
+  ".kicker, .section-title, .section-text, .references-intro, .contact-intro, .cta-strip, .contact-info, .contact-form"
+).forEach(el => markReveal(el));
+
+document.querySelectorAll(".grid-services, .grid-services-3, .grid-2col, .grid-references").forEach(grid => {
+  Array.from(grid.children).forEach((card, i) => markReveal(card, i * 80));
+});
+
+const revealEls = document.querySelectorAll(".reveal");
+
+if ("IntersectionObserver" in window) {
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-visible");
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
+
+  revealEls.forEach(el => revealObserver.observe(el));
+} else {
+  revealEls.forEach(el => el.classList.add("is-visible"));
+}
+
 // ---------- Smooth scroll for all [data-target] buttons ----------
 
 document.querySelectorAll("[data-target]").forEach(el => {

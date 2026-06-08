@@ -13,7 +13,7 @@ Jednoduchý statický web pro stavební firmu JB-STAV (Liberecký kraj).
 
 - Obsah služeb a referencí je v `script.js` jako JS pole (`buildingServices`, `techServices`, `whyUsPoints`, `references`) — uprav přímo tam, žádný CMS.
 - Ikony jsou inline SVG ve `script.js` (objekt `icons`), styl podobný lucide-react.
-- Kontaktní formulář nemá backend — po validaci otevře e-mailového klienta s předvyplněnou zprávou (`mailto:`).
+- Kontaktní formulář nemá vlastní backend — po validaci odešle data přes [Web3Forms](https://web3forms.com) (`script.js`, `WEB3FORMS_ACCESS_KEY`), které je doručí e-mailem. Cílová adresa příjemce se nenastavuje v kódu, ale v dashboardu Web3Forms (Email Configuration → Recipient Emails); aktuálně je nastavená na `bitterlichjan@gmail.com`. Access key je veřejný identifikátor (běžné u client-side form služeb), není to tajemství.
 
 ## Co dělat při úpravách
 

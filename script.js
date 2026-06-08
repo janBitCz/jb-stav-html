@@ -235,7 +235,11 @@ menuToggle.addEventListener("click", () => {
 
 const form = document.getElementById("contact-form");
 const formSuccess = document.getElementById("form-success");
+const formError = document.getElementById("form-error");
 const resetBtn = document.getElementById("form-reset");
+const submitBtn = form.querySelector("button[type=submit]");
+
+const WEB3FORMS_ACCESS_KEY = "75b14b7e-37a3-408f-a9c3-41f3f2df4690";
 
 const validators = {
   name: (v) => (v.trim().length >= 2 ? "" : "Zadejte jméno a příjmení"),
@@ -251,7 +255,7 @@ function showError(field, message) {
   if (el) el.textContent = message;
 }
 
-form.addEventListener("submit", (e) => {
+form.addEventListener("submit", async (e) => {
   e.preventDefault();
   const data = Object.fromEntries(new FormData(form).entries());
 
@@ -263,22 +267,38 @@ form.addEventListener("submit", (e) => {
   }
   if (!valid) return;
 
-  const subject = `Poptávka: ${data.serviceType} — ${data.name}`;
-  const body = [
-    `Jméno: ${data.name}`,
-    `Telefon: ${data.phone}`,
-    `E-mail: ${data.email || "neuvedeno"}`,
-    `Typ zakázky: ${data.serviceType}`,
-    `Lokalita: ${data.location}`,
-    ``,
-    `Popis zakázky:`,
-    data.message,
-  ].join("\n");
+  if (formError) formError.style.display = "none";
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Odesílám…";
 
-  window.location.href = `mailto:honza@jb-software.cz?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  try {
+    const payload = new FormData();
+    payload.append("access_key", WEB3FORMS_ACCESS_KEY);
+    payload.append("subject", `Poptávka: ${data.serviceType} — ${data.name}`);
+    payload.append("from_name", data.name);
+    payload.append("name", data.name);
+    payload.append("phone", data.phone);
+    payload.append("email", data.email || "neuvedeno");
+    payload.append("Typ zakázky", data.serviceType);
+    payload.append("Lokalita", data.location);
+    payload.append("Popis zakázky", data.message);
 
-  form.style.display = "none";
-  formSuccess.style.display = "flex";
+    const response = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: { Accept: "application/json" },
+      body: payload,
+    });
+    const result = await response.json();
+    if (!result.success) throw new Error(result.message || "Odeslání selhalo");
+
+    form.style.display = "none";
+    formSuccess.style.display = "flex";
+  } catch (err) {
+    if (formError) formError.style.display = "block";
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Odeslat poptávku";
+  }
 });
 
 resetBtn.addEventListener("click", () => {

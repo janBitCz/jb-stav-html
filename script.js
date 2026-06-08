@@ -12,6 +12,8 @@ const icons = {
   DoorOpen: '<path d="M13 4h3a2 2 0 0 1 2 2v14"/><path d="M2 20h3"/><path d="M13 20h9"/><path d="M10 12v.01"/><path d="M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561Z"/>',
   Wifi: '<path d="M5 13a10 10 0 0 1 14 0"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M2 8.82a15 15 0 0 1 20 0"/><line x1="12" y1="20" x2="12.01" y2="20"/>',
   Network: '<rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/>',
+  Tv: '<rect x="2" y="7" width="20" height="15" rx="2"/><path d="m17 2-5 5-5-5"/>',
+  Flame: '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
   Shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>',
   Users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
   MapPin: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
@@ -29,6 +31,7 @@ const buildingServices = [
   { icon: "PanelTop", title: "Sádrokartony", description: "Příčky, podhledy a sádrokartonové systémy. Rychlé, čisté a přesné provedení." },
   { icon: "Zap", title: "Elektroinstalace", description: "Kompletní elektrikářské práce — od rozvodnic po zásuvky. Vše dle platných norem." },
   { icon: "Wrench", title: "Instalatérské práce", description: "Rozvody vody, topení a kanalizace. Rekonstrukce koupelen a kuchyní včetně vodoinstalace." },
+  { icon: "Flame", title: "Svařování & zámečnické práce", description: "Svařovací metody MIG & MAG, MMA i TIG. Kompletní zámečnické práce — výroba a montáž kovových konstrukcí, bran, zábradlí a dalších prvků na míru." },
   { icon: "Layers", title: "Pronájem lešení", description: "Pronájem stavebního lešení s montáží i bez. Rychlá dostupnost v celém Libereckém kraji." },
 ];
 
@@ -36,6 +39,7 @@ const techServices = [
   { icon: "Cpu", title: "Smart Home (iHome)", description: "Komplexní automatizace domácnosti na míru. Osvětlení, topení, bezpečnost — vše ovládáte z jedné aplikace." },
   { icon: "Camera", title: "Kamerové systémy", description: "Bezpečnostní IP kamery, NVR záznam a vzdálený přístup. Chráníme váš majetek 24/7." },
   { icon: "DoorOpen", title: "Intercomy & přístupy", description: "Videotelefony, přístupové systémy a elektronické zámky. Bezpečný vstup pro váš dům i firmu." },
+  { icon: "Tv", title: "STA, satelity & TV antény", description: "Rozvody společné televizní antény (STA), instalace satelitů a TV antén — pouze pro bytové domy a SVJ." },
   { icon: "Wifi", title: "Optické sítě", description: "Montáž optických kabelů a páteřních datových rozvodů. Rychlé a spolehlivé připojení." },
   { icon: "Network", title: "Metalické sítě", description: "Strukturovaná kabeláž a LAN sítě pro domácnosti i firmy. Projektujeme i realizujeme." },
 ];
